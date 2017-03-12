@@ -1,3 +1,5 @@
+# December 26, 2011
+
 <p>There are few APIs more painful to work with than the Facebook API.  As the author of a couple <a href="http://www.similarity.com/">deeply</a> <a href="http://www.mobca.st/">integrated</a> Facebook applications and an opensource <a href="http://batchfb.googlecode.com">Java integration library</a>, I suffer with it almost every day.  The problem is not that the API is buggy and inconsistent.  The problem is that Facebook <i>doesn't care</i> if the API is buggy and inconsistent.</p>
 
 <p>I could pick from hundreds of examples from the last few years, but here's why Facebook wasted a couple hours of my valuable time today:</p>
