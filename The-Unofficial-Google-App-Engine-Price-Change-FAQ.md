@@ -86,4 +86,4 @@
 
 <p>Google says that higher prices will allow them to increase their commitment to App Engine and devote more resources to its development.  This is probably true.  If you're building a business (as opposed to a hobby), the new pricing is probably not going to make or break you; salaries and overhead are probably still your biggest concern.  However, the addition of significant new features (say, cross-entity-group transactions or spatial indexing) could allow you to improve your product in ways that were too expensive or difficult before.  To the extent that more money means more features sooner, paying more might be worth it.  Time will tell.</p>
 
-_originally http://blorn.com/post/10013293300/the-unofficial-google-app-engine-price-change-faq_
+[original](http://blorn.com/post/10013293300/the-unofficial-google-app-engine-price-change-faq)
