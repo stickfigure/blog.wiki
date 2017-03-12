@@ -8,4 +8,5 @@ I've decided to move my blog in a GitHub wiki since it's easy to crosslink and i
 2011-07-18 | [[Motomapia]]
 2011-07-12 | [[How To Build An Online Dating Site, Part 2]]
 2011-06-17 | [[How To Build An Online Dating Site, Part 1]]
+2011-05-23 | [[What Is Similarity?]]
 2006-05-02 | [[The Oracle Speaks]]
