@@ -2,7 +2,7 @@
 
 One of the issues that drove me out of Dropwizard was the inability to properly test code. I like _deep_ tests that cut across a wide swath of code, with a minimum of mocking and stubbing. My favorite level to test code is the JAX-RS api itself!
 
-<p>Unfortunately, because Dropwizard uses Jersey to implement aspects like transaction management, you can't just casually fire up a test using an in-memory H2 database without instantiating the whole web container - and even then you can only access it using the clunky http client api. [This](http://dropwizard.io/manual/testing.html#integrated-testing) is a mess:</p>
+<p>Unfortunately, because Dropwizard uses Jersey to implement aspects like transaction management, you can't just casually fire up a test using an in-memory H2 database without instantiating the whole web container - and even then you can only access it using the clunky http client api. <a href="http://dropwizard.io/manual/testing.html#integrated-testing">This</a> is a mess:</p>
 
 ```java
 public class LoginAcceptanceTest {
