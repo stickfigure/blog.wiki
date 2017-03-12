@@ -30,3 +30,5 @@
 <p>Sigh.  <i>Every little step is a struggle.</i></p>
 
 <p>Edit: Second bug was a link to the wrong issue.  Fixed.</p>
+
+[original](http://blorn.com/post/14840036960/the-facebook-platform-is-a-trainwreck-example)
