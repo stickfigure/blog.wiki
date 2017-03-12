@@ -4,6 +4,7 @@ I've decided to move my blog in a GitHub wiki since it's easy to crosslink and i
 
 | Date | Title |
 |------|-------|
+2016-01-07 | [[Guice and Jersey 2, the easy way]]
 2016-01-06 | [["TDD is dead", he said]]
 2016-01-06 | [[GWizard, like Dropwizard but Guicier]]
 2013-05-01 | [[JSOG: Encode complex object graphs in JSON]]
