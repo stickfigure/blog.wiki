@@ -4,6 +4,7 @@ I've decided to move my blog in a GitHub wiki since it's easy to crosslink and i
 
 | Date | Title |
 |------|-------|
+2011-12-26 | [[The Facebook Platform Is A Trainwreck, Example #871]]
 2011-09-09 | [[The Unofficial Google App Engine Price Change FAQ]]
 2011-07-18 | [[Motomapia]]
 2011-07-12 | [[How To Build An Online Dating Site, Part 2]]
