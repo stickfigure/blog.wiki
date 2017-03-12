@@ -4,6 +4,7 @@ I've decided to move my blog in a GitHub wiki since it's easy to crosslink and i
 
 | Date | Title |
 |------|-------|
+2013-05-01 | [[JSOG: Encode complex object graphs in JSON]]
 2012-08-20 | [[Beware cutesy two-letter TLDs for your domain name]]
 2012-04-27 | [[Joy of Python]]
 2012-03-30 | [[SSL for your domain on Google App Engine]]
