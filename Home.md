@@ -1,6 +1,4 @@
-Hi!
-
-I've decided to move my blog in a GitHub wiki since it's easy to crosslink and include code snippets. If you want to follow my blog, click the Watch button above.
+Hi! I've decided to move my blog in a GitHub wiki since it's easy to crosslink and include code snippets.
 
 | Date | Title |
 |------|-------|
