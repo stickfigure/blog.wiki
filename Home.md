@@ -4,9 +4,10 @@ I've decided to move my blog in a GitHub wiki since it's easy to crosslink and i
 
 | Date | Title |
 |------|-------|
-2016-01-07 | [[Guice and Jersey 2, the easy way]]
-2016-01-06 | [["TDD is dead", he said]]
-2016-01-06 | [[GWizard, like Dropwizard but Guicier]]
+2015-06-06 | [[Tech company fail: Lyft]]
+2015-01-07 | [[Guice and Jersey 2, the easy way]]
+2015-01-06 | [["TDD is dead", he said]]
+2015-01-06 | [[GWizard, like Dropwizard but Guicier]]
 2013-05-01 | [[JSOG: Encode complex object graphs in JSON]]
 2012-08-20 | [[Beware cutesy two-letter TLDs for your domain name]]
 2012-04-27 | [[Joy of Python]]
