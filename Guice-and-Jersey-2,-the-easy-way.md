@@ -44,14 +44,14 @@ public class Main {
 
 Run this and you have a REST service running on port 8080.
 
-Now the bad news: gwizard-jersey uses the <a href="https://github.com/Squarespace/jersey2-guice">jersey2-guice adapter</a>, which works by using reflection to punch values into private final fields in Jersey's static globals. I didn't even know you could do that! While passing the Kobayashi Maru test, this intrepid effort may fail for some future point release of Jersey. So we don't recommend you use it unless you absolutely 100% need Jersey.
+Now the bad news: gwizard-jersey uses the [jersey2-guice adapter](https://github.com/Squarespace/jersey2-guice), which works by using reflection to punch values into private final fields in Jersey's static globals. I didn't even know you could do that! While passing the Kobayashi Maru test, this intrepid effort may fail for some future point release of Jersey. So we don't recommend you use it unless you absolutely 100% need Jersey.
 
 Now the silver lining: If you change `gwizard-jersey` to `gwizard-rest` in the `pom.xml` and replace `new JerseyModule()` with `new RestModule()`, the same code works with the reliable RESTEasy implementation of JAX-RS. It comes with Guice integration builtin, and it implements the very same JAX-RS specification.
 
 GWizard throws in many more features as optional guice modules, including configuration files, logging, and Hibernate/JPA. They're all _very_ thin and noninvasive; even if you decide not to use GWizard, you may want to use the source code as a pattern.
 
-<a href="https://github.com/gwizard/gwizard">https://github.com/gwizard/gwizard</a>
+https://github.com/gwizard/gwizard
 
-<a href="https://github.com/gwizard/gwizard-example">https://github.com/gwizard/gwizard-example</a>
+https://github.com/gwizard/gwizard-example
 
 [original](http://blorn.com/post/107397841765/guice-and-jersey-2-the-easy-way)
