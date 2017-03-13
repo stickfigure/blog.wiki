@@ -1,4 +1,6 @@
-Hi! I've decided to move my blog in a GitHub wiki since it's easy to crosslink and include code snippets.
+Hi! My name is Jeff and I write code.
+
+I've decided to move my blog to a GitHub wiki since it's easy to crosslink and include code snippets.
 
 | Date | Title |
 |------|-------|
