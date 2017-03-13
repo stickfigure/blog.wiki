@@ -2,6 +2,7 @@ Hi! I've decided to move my blog in a GitHub wiki since it's easy to crosslink a
 
 | Date | Title |
 |------|-------|
+2017-03-12 | [[GitHub's wiki makes a pretty decent blogging platform]]
 2015-06-06 | [[Tech company fail: Cover]]
 2015-06-06 | [[Tech company fail: Lyft]]
 2015-01-07 | [[Guice and Jersey 2, the easy way]]
