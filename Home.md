@@ -4,7 +4,7 @@ I've decided to move my blog to a GitHub wiki since it's easy to crosslink and i
 
 | Date | Title |
 |------|-------|
-2017-03-28 | [[Opinionated Comparison of React, Angular2, and Aurelia]]
+2017-03-29 | [[Opinionated Comparison of React, Angular2, and Aurelia]]
 2017-03-12 | [[GitHub's wiki makes a pretty decent blogging platform]]
 2015-06-06 | [[Tech company fail: Cover]]
 2015-06-06 | [[Tech company fail: Lyft]]
