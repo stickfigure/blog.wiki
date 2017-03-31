@@ -26,7 +26,7 @@ _Components_ are supposed to have clean, well-defined interfaces. Without explic
 
 Unsurprisingly, **Angular2** is the clear winner here since the framework is developed in Typescript. All libraries that I tried had good type bindings. IntelliJ never stumbled.
 
-**Aurelia**'s Typescript support is just OK. There are Typescript bindings for everything, but most of the framework itself is not developed in Typescript so clicking through or debugging into the source code is always disappointing. And you'll need to because the documentation is spartan. I can't really comment on Typescript support in the broader Aurelia ecosystem because there really isn't one.
+**Aurelia**'s Typescript support is OK. There are Typescript bindings for everything, but most of the framework itself is not developed in Typescript so clicking through or debugging into the source code is always disappointing. And you'll need to because the documentation is spartan. I can't really comment on Typescript support in the broader Aurelia ecosystem because there really isn't one.
  
 I expected **React**'s Typescript story to be terrible, but I was actually pleasantly surprised. TSX support is great, and IntelliJ is wicked smart about correcting prop and state types. For example, if you write code like this:
  
@@ -64,6 +64,8 @@ Or perhaps you have an [activity indicator](http://milworm.github.io/react-progr
 **Aurelia**'s DI framework figures out what to inject from the typescript declaration. All you need is the `@autoinject` annotation. Beautiful:
 
 ```typescript
+class SnackBar { /* nice boring class */ }
+
 @autoinject
 export class Mechanism {
     constructor(private snackbar: SnackBar) {}
@@ -106,7 +108,7 @@ I declared the type of the `snackbar` on the constructor, why do I need to decla
  1. Use the `context`. This is just like dependency injection except that it has an incredibly awkward syntax. Wouldn't it be easier to just inject something on the constructor?
  1. Something something Redux something Flux something. This seems like an incredibly big leap to take and involves WAY more code than just calling a simple function on a component. [I don't need redux yet](https://medium.com/@dan_abramov/you-might-not-need-redux-be46360cf367).
 
-This is disappointing but it's not fatal. I ended up using boring old global variables. When my `ActivityIndicator` component mounts, it saves itself off to a global. Any code can import `busy` and run `busy.start()` and `busy.stop()`. There's really only one place this happens - my wrapper around ajax fetching - but that isn't part of the component tree so it's not like I can pass a prop to it.
+This is disappointing but not fatal. I ended up using boring old global variables. When my `ActivityIndicator` component mounts, it saves itself off to a global. Any code can import `busy` and run `busy.start()` and `busy.stop()`. There's really only one place this happens - my wrapper around ajax fetching - but that isn't part of the component tree so it's not like I can pass a prop to it.
 
 I'd love to hear what other React people do about this.
 
@@ -402,9 +404,9 @@ The **Aurelia** community is, unfortunately, tiny. Third-party component librari
 
 ## Conclusion
 
-I agonized over this decision for a long time. There are things I like and dislike about each framework;none are universally better than the others. Ultimately I decided to go with **React**.
+I agonized over this decision for a long time. There are things I like and dislike about each framework; none are universally better than the others. Ultimately I decided to go with **React**.
 
- * Angular2 should have been a shoo-in; I'm a Java guy who loves static types and dependency injection, plus I'm already familiar with Angular1. No brainer, right? But Angular just feels overengineered to me... and this is coming from someone that occasionally still has some nice things to say about _EJB_. Maybe I wouldn't feel this way if I didn't have Aurelia to compare it to?
+ * Angular2 should have been a shoo-in; I'm a Java guy who loves static types and dependency injection, plus I'm already familiar with Angular1. No brainer, right? But Angular just feels overengineered to me... and this is coming from someone that occasionally still has nice things to say about _EJB_. Maybe I wouldn't feel this way if I didn't have Aurelia to compare it to?
  * Aurelia is pretty awesome, but there's not enough community around it. My team is small and doesn't have a professional web designer; I need other people's components. I also hit too many stumbling blocks building out my spike, requiring hours of painful research. I never did succeed at getting a dialog to open, show a progress bar, and close programmatically. I'm still using `aurelia-fetch-client` with React though, it's great.
  * React is the simplest, in both good and bad ways. It's pretty easy to understand how everything works, yeay. React requires quite a bit more code than the others, boo. Ultimately I decided I could live with the extra typing. And it should be a useful skill for consulting gigs.
  
