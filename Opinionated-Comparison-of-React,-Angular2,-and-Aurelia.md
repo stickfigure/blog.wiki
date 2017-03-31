@@ -388,7 +388,7 @@ This may seem convoluted but there's a lot to like here.
 
 Here's where I fess up and admit that I didn't finish the Angular2 spike, so I'm not going to paste my half-baked code. Angular2 routing feels vaguely similar to Aurelia routing, but there are some things I don't like about it:
 
- * Angular's routing seems to involve "one big routing config". Maybe you can break down child routers in subcomponents the way React or Aurelia do? It's not obvious from the examples. My feeling is that to the extent that a component is route-sensitive, it should be fully encapsulated within that component. One big config breaks encapsulation.
+ * Angular's routing seems to involve "one big routing config". Maybe you can break down child routers in subcomponents the way React or Aurelia do? It's not obvious from the examples. I want fully encapsulated components; if it's route-sensitive, that behavior should be hidden inside the component. One big config puts that behavior somewhere else.
  * Angular has an equivalent of `activate()`: resolvers and guards. They're a lot more complicated, yes. But the huge problem is that they are configured on the _router_, not in the _component_. The component has to get resolved data out of an untyped bag property on the router. LAME! Components should fully encapsulate their behavior, including fetch behavior.
  * You can still do React-style "render blank until the data is loaded" by wrapping your whole template in `<div *ngIf="loaded">...</div>`. Somehow this feels more intrusive than React's simple two-line guard condition, but it's still vastly better than configuring resolvers in some extra routing module that doesn't belong to your component.
  
