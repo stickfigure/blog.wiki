@@ -1,16 +1,12 @@
 # March 29, 2017
 
-I recently started a new project. Since two years had elapsed since my last start, I was naturally obligated to abandon my existing skillset and pick from a lineup of totally new frontend frameworks. I've endured Angular 1, jQuery, GWT, boring web forms, and an acronym soup of mobile and desktop APIs going back to Win16 in the early 90s. I can't say any of these steps really felt like progress - more like "two steps forward, one giant leap back".
+I have been doing some form of frontend development since the early 90s. Back in the days of MFC we built GUIs out of components - controls, panels, frames, dialogs, etc. Getting the shadows to line up was hard work but by-and-large you could assemble complex UIs by wiring together simpler self-contained widgets. There was even a thriving commercial market for "exotic" components like trees and data tables.
 
-That's not totally true. Boring web forms were easy, but they produced the kind of UIs that only the IRS could love. And I certainly don't miss thunking.
- 
-Coming from traditional GUI development, web UI development always felt messy. Back in the 90s we built windowing UIs out components; you put components in containers which themselves are components. If you needed an exotic widget like a tree control or data table, you bought one off-the-shelf. Literally off a shelf in a box with a printed manual that told you what methods you could call and what events it would fire.
+Then the web happened and suddenly everything was a form. It was easy but it produced the kind of UIs that only the IRS could love. Pages were giant jumbled messes of template and jQuery. The best thing I can say about this era is that users had low expectations.
 
-Components were awesome. GWT at least tried to reproduce the traditional GUI component experience. jQuery abandoned it entirely. Angular 1 in theory has components? but is so convoluted that I've never seen an app built that way.
+Thinking positively, frontend development means that if you hate the tools, all you have to do is wait two years. My Angular1 knowledge is past it's expiration date and ready to be tossed like sour milk -- which is an apt description of the taste it left in my mouth. So I'm not disappointed to be back at the bottom of the learning curve. Again.
 
-I really didn't like the jQuery and Angular 1 eras. I retreated into the server side.
-  
-So I was excited to hear that components are back in fashion with the latest crop of web frontend toolkits. I'm building a greenfield single-page app. Which to spend the next two-year cycle with? 
+Thankfully, components are back in fashion with the latest crop of web frontend toolkits. I'm building a greenfield single-page app. Which to spend the next two years with? 
 
 I picked three frameworks and built spike solutions in each of them: **React**, **Angular2**, and **Aurelia**. My spike was "implement the first couple screens of my app", including a URL that looks like `/things/123/subthings/456/detail`. It's like a torture chamber for child routers.
 
@@ -22,11 +18,11 @@ What follows is a stream of opinions I formed going through this process. I didn
 
 **Angular2**'s documentation is also amazing -- but it really needs to be. The API footprint is enormous and there are endless concepts to learn. Fortunately there is a tutorial for seemingly every eventuality, although some of them are slightly out of date. Don't expect to become an angular expert overnight.
 
-**Aurelia** is a mixed bag. It's like a more elegant, easier to understand Angular2. In places where Angular2 feels overengineered, Aurelia just "does the simple thing". This helps compensate for generally inadequate documentation, but not entirely. The Aurelia docs aren't _terrible_ per-se, but I often found myself wishing for tutorials that don't exist. I found it helpful to read the Angular2 docs to resolve conceptual issues.
+**Aurelia** is a mixed bag. Aurelia is like a more elegant, easier to understand Angular2. In places where Angular2 feels overengineered, Aurelia just "does the simple thing". This helps compensate for generally inadequate documentation, but not entirely. The Aurelia docs aren't _terrible_ per-se, but I often found myself wishing for tutorials that don't exist. I found it helpful to read the Angular2 docs to resolve conceptual issues.
 
 ## Typescript Support
 
-_Components_ are supposed to have clear, well-defined interfaces. Without explicit types those interfaces are mushy. So yeah, I like Typescript.
+_Components_ are supposed to have clean, well-defined interfaces. Without explicit types those interfaces are mushy. So yeah, I like Typescript.
 
 Unsurprisingly, **Angular2** is the clear winner here since the framework is developed in Typescript. All libraries that I tried had good type bindings. IntelliJ never stumbled.
 
