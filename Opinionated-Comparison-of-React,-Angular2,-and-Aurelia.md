@@ -184,7 +184,7 @@ Let's talk about the URL path `/things/123/subthings`. When you visit this path 
    * _Subthings_ is highlighted in secondary navigation
  * Some component fetches the subthings of Thing#123 and renders a list in the main content area
 
-We want to pause rendering (and maybe display something spinny) while we're waiting for server fetches.
+We want to pause rendering (and maybe display something spinny) while we wait for server fetches.
 
 This example should be front and center, but I couldn't find it. So here you go. This section is going to be long.
 
