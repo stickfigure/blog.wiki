@@ -55,7 +55,7 @@ Unfortunately, **Aurelia**'s build is in rough shape. They provide a CLI tool th
 
 Aurelia's team is apparently working on a new CLI based on webpack, due out later this year. It is needed. 
 
-## Dependency Injection Support
+## Dependency Injection
 
 Say your app has a [snackbar](https://material.io/guidelines/components/snackbars-toasts.html). The snackbar has global state; components can trigger toasts at any time and these must stack gracefully. How does every component (and even non-ui libraries!) get a reference to the `snackbar.toast()` method?
 
