@@ -338,7 +338,7 @@ export class ThingComponent {
     constructor(private thingResource: ThingResource, private current: Current) {}
 
     activate(params: any, routeConfig: any): Promise<any> {
-        this.current = params.thingId;
+        this.current.thingId = params.thingId;
         return this.thingResource.fetchThing(params.thingId)
             .then(thing => this.thing = thing);
     }
