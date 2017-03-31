@@ -16,13 +16,13 @@ What follows is a stream of opinions I formed going through this process. I didn
 
 **React**'s documentation is amazing -- and mercifully short. React is surprisingly simple and doesn't really do a lot of stuff. Expect to achieve competence in an afternoon. 
 
-**Angular2**'s documentation is also amazing -- but it really needs to be. The API footprint is enormous and there are endless concepts to learn. Fortunately there is a tutorial for seemingly every eventuality, although some of them are slightly out of date. Don't expect to become an angular expert overnight.
+**Angular2**'s documentation is also amazing -- but it really needs to be. The API footprint is large and there are many concepts to learn. Fortunately there is a tutorial for seemingly every eventuality, although some of them are slightly out of date. Don't expect to become an angular expert overnight.
 
 **Aurelia** is a mixed bag. Aurelia is like a more elegant, easier to understand Angular2. In places where Angular2 feels overengineered, Aurelia just "does the simple thing". This helps compensate for generally inadequate documentation, but not entirely. The Aurelia docs aren't _terrible_ per-se, but I often found myself wishing for tutorials that don't exist. I found it helpful to read the Angular2 docs to resolve conceptual issues.
 
 ## Typescript Support
 
-_Components_ are supposed to have clean, well-defined interfaces. Without explicit types those interfaces are mushy. So yeah, I like Typescript.
+Components should have clear, unambigous interfaces. They can be squishy on the inside, but keep strong explicit types at the boundaries! Typescript is great.
 
 Unsurprisingly, **Angular2** is the clear winner here since the framework is developed in Typescript. All libraries that I tried had good type bindings. IntelliJ never stumbled.
 
