@@ -415,3 +415,5 @@ There are a few more frameworks I would have loved to try, including Polymer and
 Coming up on maybe two months of working in React, I'm still reasonably satisfied. I didn't exactly fall in love with JSX/TSX but I've at least fallen in like with it. "One component == one JS class" makes it really fast and easy to decompose complex UIs into smaller components, so I'm getting a lot of code re-use on screens that do similar-ish things. I feel productive.
  
 Overall, I'm not 100% sure I made the right choice, but I only have to live with it for two years.
+
+[discuss on HN](https://news.ycombinator.com/item?id=14057148)
