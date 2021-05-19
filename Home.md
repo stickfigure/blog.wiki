@@ -1,4 +1,4 @@
-Hi! My name is Jeff and I write code.
+Hi! My name is Jeff and I write code (among other things).
 
 I've decided to move my blog to a GitHub wiki since it's easy to crosslink and include code snippets.
 
