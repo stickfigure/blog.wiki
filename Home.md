@@ -4,6 +4,7 @@ I've decided to move my blog to a GitHub wiki since it's easy to crosslink and i
 
 | Date | Title |
 |------|-------|
+2021-05-19 | [[Proof-Of-Stake Wears No Clothes]]
 2017-03-29 | [[Opinionated Comparison of React, Angular2, and Aurelia]]
 2017-03-12 | [[GitHub's wiki makes a pretty decent blogging platform]]
 2015-06-06 | [[Tech company fail: Cover]]
