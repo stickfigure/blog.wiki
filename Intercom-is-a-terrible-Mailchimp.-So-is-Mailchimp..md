@@ -18,16 +18,16 @@ $95/mo is more than Mailchimp's $80/mo, but we're invested into Intercom and it 
 
 I have to say that Intercom's themed-email builder is nicer than Mailchimp's. Not that we need a lot of theming, but it feels like a refreshingly modern UI. I whipped up our latest newsletter and sent it off. Everything worked great!
 
-I smugly cancelled our Mailchimp subscription. Strangely, they offered two choices:
+I smugly cancelled our Mailchimp subscription. When I clicked the button, Mailchimp presented me with two choices:
 
-1. Delete the account and wipe all data
-2. Pay $12 and pause the account
+1. Completely delete the account and wipe all data
+2. Pay $12 and suspend the account (preserving the data for easy resume later)
 
-I don't know how they arrived at the $12 number but it pissed me off. I picked #1.
+I don't know how they arrived at the $12 number but it pissed me off. I picked #1. Not. Going. Back.
 
 This was a mistake.
 
-Readers more familiar with Intercom probably already know what's coming. At the end of our Intercom billing cycle, we received an invoice for $700.57. 
+Readers more familiar with Intercom probably already know what's coming. Some time later, at the end of our Intercom billing cycle, we received an invoice for $700.57. 
 
 **Seven hundred dollars.**
 
