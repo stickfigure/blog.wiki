@@ -148,7 +148,7 @@ So from the sender's perspective, the newsletter email (including images) is sti
 
 #### Who gets the newsletter?
 
-Itercom's API sometimes feels a little primitive. There's no way to query for contacts who are subscribed to a newsletter. But you can query for _all_ the contacts and get their subscription status in the result. Might be annoying with millions of contacts, but for tens of thousands it's fine.
+Intercom's API sometimes feels a little primitive. There's no way to query for contacts who are subscribed to a newsletter. But you can query for _all_ the contacts and get their subscription status in the result. Might be annoying with millions of contacts, but for tens of thousands it's fine.
 
 #### Reliability
 
