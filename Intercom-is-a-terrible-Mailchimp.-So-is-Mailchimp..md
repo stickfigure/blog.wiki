@@ -1,4 +1,4 @@
-# Aug 23, 2023
+# Sept 08, 2023
 
 > TL;DR A journey of discovery where I abandon Mailchimp for Intercom, get surprised by a crazy bill, then scratch-build something better (for us) than either. Rough HOWTO included.
 
