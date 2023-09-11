@@ -87,7 +87,7 @@ dns-au.st.		68302	IN	A	203.19.59.140
 
 <p>...and this is where I get angry.  Multiple emails to the advertised email address (support@nic.st) go unanswered several hours later.  There is a web form for submitting support requests, all of which have gone unanswered.  There is a fax number, which has been disconnected.  There is a link to www.bahnhof.se - the "English Version" button takes you to this website:</p>
 
-<img src="https://github.com/stickfigure/blog/raw/master/assets/Beware-cutesy-TLDs/forbidden.jpeg">
+<img src="https://raw.githubusercontent.com/wiki/stickfigure/blog/assets/Beware-cutesy-TLDs/forbidden.jpeg">
 
 <p>What can I do?  My only recourse is to - what, change the domain and rebrand my entire business?  Wait 12 hours for some Swedish dude to wake up and check the support email?  What if he doesn't?</p>
 
