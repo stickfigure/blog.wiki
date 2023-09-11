@@ -176,7 +176,7 @@ We aren't tracking open rates. To do that, we'd have to switch to external image
 
 Someone suggested that spam filters might treat HTML with embedded images worse than HTML with external images. Maybe? I could just as easily believe the opposite of that to be true. I'd love to hear more.
 
-This experience has left me fairly disappointed with Intercom's product. Yes, I shot myself in the foot, but it was a particularly egregious footgun. Their billing system is too complex; I don't want to have to worry that turning on a minor feature will suddenly 10X my bill. They tried to make billing transparent by showing you the future cost, but for this particular feature, it's a boldfaced lie. And why isn't this feature cost competitive with Mailchimp? It's definitely not worth 5X or 10X what Mailchimp costs. Not even 2X.
+This experience has left me fairly disappointed with Intercom's product. Yes, I shot myself in the foot, but it was a particularly egregious footgun. Their billing system is too complex; I don't want to have to worry that turning on a minor feature will suddenly 10X my bill. They tried to make billing transparent by showing you the future cost, but for this particular feature, it's a bald-faced lie. And why isn't this feature cost competitive with Mailchimp? It's definitely not worth 5X or 10X what Mailchimp costs. Not even 2X.
 
 I have no intention of replacing Intercom over this, but my recommendation has gone from "just use Intercom" to "maybe use Intercom, but survey the market and evaluate alternatives first".
 
