@@ -181,3 +181,5 @@ This experience has left me fairly disappointed with Intercom's product. Yes, I 
 I have no intention of replacing Intercom over this, but my recommendation has gone from "just use Intercom" to "maybe use Intercom, but survey the market and evaluate alternatives first".
 
 I hope there's enough of a breadcrumb trail here for anyone else to repeat the same process. If you have any trouble, reach out!
+
+[Discuss this on Hacker News](https://news.ycombinator.com/item?id=37468762)
