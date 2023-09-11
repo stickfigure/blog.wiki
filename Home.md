@@ -1,6 +1,8 @@
-Hi! My name is Jeff and I write code (among other things).
+# Jeff Schnitzer's Blog
 
-I've decided to move my blog to a GitHub wiki since it's easy to crosslink and include code snippets.
+For an explanation of why there is a blog here, see [[GitHub's wiki makes a pretty decent blogging platform]].
+
+Watch the repository to get updates.
 
 | Date | Title |
 |------|-------|
