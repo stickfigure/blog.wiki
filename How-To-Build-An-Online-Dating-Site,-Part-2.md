@@ -49,11 +49,11 @@ CREATE TABLE essay_answer (
 
 <p>For example, when Similarity renders a set of 50 match results, it needs almost all the stored information for 51 users (the matches + you).  The optimum chunk size for this query is "all the data for a single user".</p>
 
-![Matches Screenshot](https://github.com/stickfigure/blog/raw/master/assets/How-To-Build-An-Online-Dating-Site-Part-2/matches_screenshot.jpg)
+![Matches Screenshot](https://raw.githubusercontent.com/wiki/stickfigure/blog/assets/How-To-Build-An-Online-Dating-Site-Part-2/matches_screenshot.jpg)
 
 <p>The sequence diagram for every match request looks like this:</p>
 
-![Sequence Diagram](https://github.com/stickfigure/blog/raw/master/assets/How-To-Build-An-Online-Dating-Site-Part-2/match_sequence_diagram.jpg)
+![Sequence Diagram](https://raw.githubusercontent.com/wiki/stickfigure/blog/assets/How-To-Build-An-Online-Dating-Site-Part-2/match_sequence_diagram.jpg)
 
 <p>Since the match engine simply returns IDs, the Core must fetch Person objects for each of the 50 match results from the datastore.  This is fast because the data is often retrieved from memcache and cache misses are parallelized in the datastore.</p>
 
