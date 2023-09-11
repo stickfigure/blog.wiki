@@ -2,7 +2,7 @@
 In the early 1990s, I periodically drove between San Luis Obispo and Los Angeles to visit my parents. In the era before podcasts and Pandora, I would sometimes listen to radio preachers out of sheer boredom. I distinctly remember one, speaking with the gravelly voice of an old vicar, answering listener questions. “How do we know that the Bible is true?” Without even a momentary pause for irony, he deadpanned “Well, we know that the Bible is true... because the Bible tells us so.”
 
 <p align="center">
-<img src="https://github.com/stickfigure/blog/raw/master/assets/Proof-Of-Stake-Wears-No-Clothes/perpetual-motion-1.png" alt="Perpetual Motion"/>
+<img src="https://raw.githubusercontent.com/wiki/stickfigure/blog/assets/Proof-Of-Stake-Wears-No-Clothes/perpetual-motion-1.png" alt="Perpetual Motion"/>
 </p>
 
 There's much handwringing over the economic and environmental cost of proof-of-work cryptocurrencies. Some propose to eliminate most of that cost by moving to proof-of-stake. This makes the same mistake the old preacher did.
