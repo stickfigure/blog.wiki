@@ -2,11 +2,11 @@
 
 Why is this so funny?
 
-![Screenshot](https://github.com/stickfigure/blog/raw/master/assets/The-Oracle-Speaks/oracle_connect.png)
+![Screenshot](https://raw.githubusercontent.com/wiki/stickfigure/blog/assets/The-Oracle-Speaks/oracle_connect.png)
 
 Followed by...
 
-![Screenshot](https://github.com/stickfigure/blog/raw/master/assets/The-Oracle-Speaks/oracle_install.png)
+![Screenshot](https://raw.githubusercontent.com/wiki/stickfigure/blog/assets/The-Oracle-Speaks/oracle_install.png)
 
 Welcome back to 1992!
 
