@@ -12,7 +12,7 @@ A couple of months ago it occurred to me - hey, Intercom sends mail! I wonder if
 
 Exporting our recipient list from Mailchimp and merging it (with their subscribe/unsubscribe status) into Intercom via their API was straightforward. There seemed to be only one catch - to theme the email with our company colors, I needed to add the "Messages Pro" upgrade to our Intercom account. This was going to increase our bill by $95:
 
-![Screenshot of Intercom's upgrade dialog](https://github.com/stickfigure/blog/raw/master/assets/Intercom-Is-A-Terrible-Mailchimp/messages-pro-upgrade.png)
+![Screenshot of Intercom's upgrade dialog](https://raw.githubusercontent.com/wiki/stickfigure/blog/assets/Intercom-Is-A-Terrible-Mailchimp/messages-pro-upgrade.png)
 
 $95/mo is more than Mailchimp's $80/mo, but we're invested into Intercom and it is nice to cull our menagerie of third party service dependencies. Mailchimp's UI is annoying, and I'd rather give money to Intercom. Also I already imported the contact list. Okay!
 
@@ -66,7 +66,7 @@ This doesn't sound like a hard problem, why not build it from scratch? With plen
 
 The UI is gloriously simple: A single page in our admin UI with text fields for subject and body. Plus buttons for "send test" and "send to everyone". Also a link to the google task queue that handles mail (more on that later).
 
-![Send newsletter UI](https://github.com/stickfigure/blog/raw/master/assets/Intercom-Is-A-Terrible-Mailchimp/send-newsletter-ui.png)
+![Send newsletter UI](https://raw.githubusercontent.com/wiki/stickfigure/blog/assets/Intercom-Is-A-Terrible-Mailchimp/send-newsletter-ui.png)
 
 #### What email format?
 
@@ -78,7 +78,7 @@ When sending each individual message, our code finds the `</body>` tag and inser
 
 The page at the unsubscribe link verifies the token, looks up the contact in Intercom, and unsubscribes them from the newsletter using Intercom's API. There's nothing else you can do with the token (except re-subscribe if you clicked it by accident).
 
-![Unsubscribe UI](https://github.com/stickfigure/blog/raw/master/assets/Intercom-Is-A-Terrible-Mailchimp/unsubscribe-ui.png)
+![Unsubscribe UI](https://raw.githubusercontent.com/wiki/stickfigure/blog/assets/Intercom-Is-A-Terrible-Mailchimp/unsubscribe-ui.png)
 
 #### CSS Styling
 
