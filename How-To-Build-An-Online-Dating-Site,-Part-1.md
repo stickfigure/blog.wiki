@@ -2,7 +2,7 @@
 
 <p>I can't tell you exactly how you should build <b>your</b> online dating site, but I can tell you how I built mine.  This is the first in a series of articles describing the innermost workings of <a href="http://www.similarity.com/">Similarity</a>.</p>
 
-<div style="text-align:center"><img src="https://github.com/stickfigure/blog/raw/master/assets/How-To-Build-An-Online-Dating-Site-Part-1/architecture.png" alt="Architecture"></div>
+<div style="text-align:center"><img src="https://raw.githubusercontent.com/wiki/stickfigure/blog/assets/How-To-Build-An-Online-Dating-Site-Part-1/architecture.png" alt="Architecture"></div>
 
 <p>Similarity has three major components:</p>
 
