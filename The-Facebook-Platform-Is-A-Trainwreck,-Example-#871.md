@@ -27,7 +27,7 @@
 
 <p>Another trick that Facebook's platform support engineers have learned is that bugs in "need repro" state automatically close after a week.  So even when you provide shell scripts that a 12 year-old could copy-paste to demonstrate the issue, all they need to do is wait you out and <i>your</i> little problem will simply go away.  Of course, when I tried to search for one of my issues to illustrate this point, here's what I get:</p>
 
-![Something Went Wrong](https://github.com/stickfigure/blog/raw/master/assets/The-Facebook-Platform-Is-A-Trainwreck/something_went_wrong.png)
+![Something Went Wrong](https://raw.githubusercontent.com/wiki/stickfigure/blog/assets/The-Facebook-Platform-Is-A-Trainwreck/something_went_wrong.png)
 
 <p>Sigh.  <i>Every little step is a struggle.</i></p>
 
