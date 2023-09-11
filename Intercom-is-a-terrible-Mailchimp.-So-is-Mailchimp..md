@@ -164,7 +164,7 @@ The human is the transaction monitor.
 
 #### Deliverability
 
-I ran our newsletter through https://www.mail-tester.com/. After adding an MX record and ensuring that every <img> has an alt tag, our score was 9.9/10. The MX record issue was affecting "normal" email sent by our application, so this was a good exercise.
+I ran our newsletter through https://www.mail-tester.com/. After adding an MX record and ensuring that every `<img>` has an alt tag, our score was 9.9/10. The MX record issue was affecting "normal" email sent by our application, so this was a good exercise.
 
 The last 0.1 is for having `text/html` with no `text/plain` alternative. We could automatically render the html to text, but it seems pretty minor.
 
