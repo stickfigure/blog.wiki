@@ -162,6 +162,12 @@ The flow is:
 
 The human is the transaction monitor.
 
+#### Deliverability
+
+Run a sample email through https://www.mail-tester.com/. In our case, adding an MX record and ensuring that every <img> has an alt tag brought our score to 9.9/10. The MX record issue was affecting "normal" email sent by our application, so this was a good exercise.
+
+[Thanks to mceachen on HN for this suggestion]
+
 ### You've Got Mail
 
 We sent out our first newsletter with the new infrastructure, and it worked great. Total monthly cost of this service: $0.
