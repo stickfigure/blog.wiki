@@ -178,7 +178,7 @@ Always use strings for object identifiers, even if your internal representation 
 { "id": "123" }
 ```
 
-A great API will outlast you, your implementation code, and the company that created it. In that time your infrastructure might be rewritten to on a different technology platform, migrated to a new database, or merged with another database that contains conflicting IDs.
+A great API will outlast you, your implementation code, and the company that created it. In that time your infrastructure might be rewritten on a different technology platform, migrated to a new database, or merged with another database that contains conflicting IDs.
 
 String IDs are incredibly flexible. Strings can encode version information or segment ID ranges. Strings can encode composite keys. Numeric IDs put a straightjacket on future developers. 
 
