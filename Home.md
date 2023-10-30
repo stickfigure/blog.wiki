@@ -6,6 +6,7 @@ Watch the repository to get updates.
 
 | Date | Title |
 |------|-------|
+2023-10-30 | [[How To (and How Not To) Design REST APIs]]
 2023-09-08 | [[Intercom is a terrible Mailchimp. So is Mailchimp.]]
 2021-05-19 | [[Proof-Of-Stake Wears No Clothes]]
 2017-03-29 | [[Opinionated Comparison of React, Angular2, and Aurelia]]
