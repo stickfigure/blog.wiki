@@ -1,6 +1,4 @@
-Sept 11, 2023
-
-# How to (and how not to) design REST APIs
+# Oct 30, 2023
 
 I have grown weary of seeing the same mistakes repeated in REST APIs - even new ones - so I thought it might be nice to write down a set of best practices. And poke fun at a couple widely-used APIs. Much of this should be "duh", but there might be a few rules you haven't thought of yet.
 
