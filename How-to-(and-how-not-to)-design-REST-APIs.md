@@ -293,7 +293,7 @@ Now that your API offers an idempotence mechanism, there's one more major consid
 1. Return an error. When a client submits a duplicate idempotency key, I like to return 409 CONFLICT. There is one trick here - unless you're using user-submitted IDs (strategy #2 above), you need to include the "real" ID in the error message or otherwise provide a mechanism to lookup the ID by idempotency key. When the client gets a 409 CONFLICT response, it says "oh, already done" and records the created ID.
 2. Return the same response that the client should have gotten the first time. This allows clients to be a little dumber - they don't have to explicitly code up a CONFLICT error handler - but it significantly complicates server implementation. You need to store all responses for a period of time and you need to validate that the client sent the exact same parameters with each request. Stripe chose this route. 
 
-TL;DR: You won't go wrong with:
+TL;DR: There are a few ways of enabling idempotent behavior, but you won't go wrong with:
 
 * Have the client submit an idempotency key (aka "customer reference ID") with each POST/create operation
 * Store it in the database with a unique constraint on `{client_id, idempotency_key}`
