@@ -221,6 +221,8 @@ Since successfully-executed `DELETE` jobs may retry anyway, jobs must treat the 
 
 You could simply have `DELETE` return 200 (or 204) OK when deleting a nonexistant thing - it makes sense, and I think it's an acceptable answer for `DELETE`. But some analogue of this issue exists for `GET`, `PUT`, `PATCH`, and other methods.
 
+You could use 404 but return a custom error body and demand that clients check for a correct error body. This is asking for trouble from lazy client programmers. It might or might not be "your fault" when clients see eventually inconsistent data, but the support calls they send you will be real.
+
 My advice is to pick another 400-level error code that clients can interpret as "I understand what you're asking for, but I don't have it". I use 410 GONE. This diverges slightly from the original intended meaning of 410 ("it existed before, but it doesn't now") but nobody actually uses that error, it's reasonably self-explanatory, and there's no risk that a future HTTP spec will repurpose your made-up 4XX number.
 
 But almost any strategy is better than returning 404 for entity not found.
