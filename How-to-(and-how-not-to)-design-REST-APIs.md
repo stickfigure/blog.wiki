@@ -34,9 +34,9 @@ The `{listing_id}` is globally unique; there's no reason for `{shop_id}` to be p
 I've seen this mistake repeated over and over; I can only assume it's a manifestation of someone's OCD:
 
 ```
-GET /shop/{shop_id}/listings
-GET /shop/{shop_id}/listings/{listing_id} # pretty, but dumb
-GET /listings/{listing_id} # much more useful
+GET /shop/{shop_id}/listings              # normal, expected
+GET /shop/{shop_id}/listings/{listing_id} # pretty when lined up like this, but otherwise dumb
+GET /listings/{listing_id}                # would have been a much better endpoint
 ```
 
 Which is not to say that compound URLs don't make sense - use them when you genuinely have compound keys. 
