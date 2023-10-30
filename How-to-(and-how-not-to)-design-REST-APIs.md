@@ -204,7 +204,7 @@ The HTTP spec says you should use 404 to indicate that a resource was not found.
 When calling (say) `GET /things/{thing_id}` for a thing that doesn't exist, the response should indicate that 1) the server understood your request, and 2) the thing wasn't found. Unfortunately, a 404 response does not guarantee #1. There are many layers of software that can return 404 to a request, some of which you may have no control over:
 
  * Misconfigured client hitting the wrong URL
- * Misconfigured proxies
+ * Misconfigured proxies (client end and server end)
  * Misconfigured load balancers
  * Misconfigured routing tables in the server application
 
@@ -217,9 +217,9 @@ This is not a minor problem. One of the hardest things about distributed systems
  
 This works because the queue will retry jobs until success. But it may also retry jobs that have succeeded; queues are at-least-once, not [exactly-once](https://en.wikipedia.org/wiki/Two_Generals%27_Problem).
 
-Since successfully-executed `DELETE` jobs may retry anyway, jobs must treat the "not found" response as success. If you treat 404 as success, and a failure in your stack returns 404, your job will be removed from the queue and your delete will not propagate. I have seen this happen in real life and it's a pain to hunt down.
+Since successfully-executed `DELETE` jobs may retry anyway, jobs must treat the "not found" response as success. If you treat 404 as success, and a failure in your stack returns 404, your job will be removed from the queue and your delete will not propagate. I have seen this happen in real life.
 
-You could just have `DELETE` return 200 (or 204) OK when deleting a nonexistant thing - it makes sense, and I think it's an acceptable answer for `DELETE`. But some analogue of this issue exists for `GET`, `PUT`, `PATCH`, and other methods.
+You could simply have `DELETE` return 200 (or 204) OK when deleting a nonexistant thing - it makes sense, and I think it's an acceptable answer for `DELETE`. But some analogue of this issue exists for `GET`, `PUT`, `PATCH`, and other methods.
 
 My advice is to pick another 400-level error code that clients can interpret as "I understand what you're asking for, but I don't have it". I use 410 GONE. This diverges slightly from the original intended meaning of 410 ("it existed before, but it doesn't now") but nobody actually uses that error, it's reasonably self-explanatory, and there's no risk that a future HTTP spec will repurpose your made-up 4XX number.
 
@@ -227,7 +227,7 @@ But almost any strategy is better than returning 404 for entity not found.
 
 ## Rule #9: BE consistent
 
-Mostly this section is here so that I can rant about Shopify. There are 6 subtly different schemas for an Address in their REST API:
+Mostly this section is here so that I can poke fun at Shopify. There are 6 subtly different schemas for an Address in their REST API:
 
 * [DraftOrder](https://shopify.dev/docs/api/admin-rest/2023-07/resources/draftorder) has most of the address fields you would expect, including `name`, `first_name`, `last_name`, `province`, `province_code`, `country`, `country_code`
 * [Customer Address](https://shopify.dev/docs/api/admin-rest/2023-07/resources/customer-address) adds `country_name`
