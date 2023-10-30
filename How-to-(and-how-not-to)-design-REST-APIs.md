@@ -178,11 +178,11 @@ Always use strings for object identifiers, even if your internal representation 
 { "id": "123" }
 ```
 
-The most important rule for an object identifier is that it should never change. But a great API will outlast you, your implementation code, and the company that created it. In that time your infrastructure might be rewritten to on a different technology platform, migrated to a new database, or merged with another database that contains conflicting IDs.
+A great API will outlast you, your implementation code, and the company that created it. In that time your infrastructure might be rewritten to on a different technology platform, migrated to a new database, or merged with another database that contains conflicting IDs.
 
-String IDs are incredibly flexible. You can encode version information or segment ID ranges. You can encode composite keys. Numeric IDs put a straightjacket on future developers. 
+String IDs are incredibly flexible. Strings can encode version information or segment ID ranges. Strings can encode composite keys. Numeric IDs put a straightjacket on future developers. 
 
-I once worked on a system that had to segment overlapping numeric ID ranges by giving one group positive IDs, the other negative IDs. Aside from the general ugliness, you can only do this segmentation once.
+I once worked on a system that (because of a database merge) had to segment numeric ID ranges by giving one group positive IDs, the other negative IDs. Aside from the general ugliness, you can only do this segmentation once.
 
 As a bonus, if all your ID fields are strings, client developers working in typed languages don't need to think about which type to use. Just use strings!
 
