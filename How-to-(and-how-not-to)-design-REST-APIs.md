@@ -388,4 +388,4 @@ There are a few ways of enabling idempotent behavior for non-idempotent operatio
 
 I hope this document will help your team make better REST APIs, and in turn make client developers all over the world happier.
 
-What rules am I missing? Let me know on Hacker News (link TBD)
+What rules am I missing? Let me know on [Hacker News](https://news.ycombinator.com/item?id=38103310).
