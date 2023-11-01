@@ -1,6 +1,8 @@
 # Oct 30, 2023
 
-I have grown weary of seeing the same mistakes repeated in REST APIs - even new ones - so I thought it might be nice to write down a set of best practices. And poke fun at a couple widely-used APIs. Much of this should be "duh", but there might be a few rules you haven't thought of yet.
+In my career, I have consumed hundreds of REST APIs and produced dozens. Since I often see the same mistakes repeated in API design, I thought it might be nice to write down a set of best practices. And poke fun at a couple widely-used APIs.
+
+Much of this may be "duh", but there might be a few rules you haven't considered yet.
 
 ## Rule #1: DO use plural nouns for collections
 
@@ -35,8 +37,8 @@ I've seen this mistake repeated over and over; I can only assume it's a manifest
 
 ```
 GET /shop/{shop_id}/listings              # normal, expected
-GET /shop/{shop_id}/listings/{listing_id} # pretty when lined up like this, but otherwise dumb
-GET /listings/{listing_id}                # would have been a much better endpoint
+GET /shop/{shop_id}/listings/{listing_id} # someone trying to be "consistent"?
+GET /listings/{listing_id}                # a much better endpoint
 ```
 
 Which is not to say that compound URLs don't make sense - use them when you genuinely have compound keys. 
@@ -265,40 +267,116 @@ If ServiceDelta raises an error, ServiceAlpha can return (or log) the complete c
 
 ## Rule #11: DO provide idempotence mechanisms
 
-I've had this exact conversation multiple times with various service providers (including ones that print and ship physical goods!): 
+My company's software routes orders to a dozen different print companies that print and ship physical goods. I've had this exact conversation, word-for-word, with different tech teams: 
 
 > Jeff: How can I ensure that I don't submit duplicate orders?
 > 
-> Service's tech team: Can't you just only submit the order once?
+> Print company: Can't you just only submit the order once?
 
-No, no I cannot.
-
-I don't want to dwell too much on the 'why' of this; most people who read this far probably already understand the problem. The quick example I always send back is this one:
+Sigh. No, I'm afraid I cannot. The quick example I always send back is this one:
 
 1. I submit the order
 2. The network fails and I get a timeout instead of 200 OK
 3. I don't know if the order succeeded or failed
 
-There are other failure modes but the upshot is that without some help from the API provider, there's no way to guarantee "once and only once" behavior. This is the [Two General's Problem](https://en.wikipedia.org/wiki/Two_Generals%27_Problem) again.
+But I need a more detailed answer that I can point people at, so here it goes. If you work for a print company and I sent you here, please don't take it personally! You are not alone.
 
-There are generally two good ways and one crappy way to support this. The good ways:
+### A Brief Primer On Idempotence
 
-1. Let the client submit an "idempotency key" or "customer reference key" with each create request and enforce the uniqueness of this key. Maybe you store it in the database with a unique constraint; maybe you put it in ephemeral storage and only guarantee uniqueness for a time period. The latter is how [Stripe](https://stripe.com/docs/api/idempotent_requests) works. 
-2. Let the client pick IDs! From an implementation perspective, this is much like #1. You may have an internal ID that the client never sees, but you keep a unique constraint on `{client_id, client_thing_id}`. This style tends to produce ergonomic APIs, at the cost of a little implementation complexity.
+**Idempotence** is the property of an operation such that if you execute it more than once, it doesn't change the result. You already expect `GET`, `PUT`, and `DELETE` operations to be idempotent:
 
-The crappy way to support idempotence:
+```
+# GET doesn't change anything on the server
+GET /orders/ORD123
 
-3. Provide an endpoint to list recent transactions. Prior to every submission, clients must look through recent transactions and make sure that the create hasn't already been done. This is crappy because it requires create operations to be serialized (lest you introduce race conditions), it's slow, and maintaining an adequate safety window (duration) in a busy system may require fetching excessive amounts of data.
+# If you call PUT on the same order more than once, the zip stays the same
+PUT /orders/ORD123/address
+{"zip": "91202"} 
 
-Now that your API offers an idempotence mechanism, there's one more major consideration: How do you inform the client that there's a conflict? There are two schools of thought:
+# If you call DELETE multiple times, the order stays deleted
+DELETE /orders/ORD123
+```
 
-1. Return an error. When a client submits a duplicate idempotency key, I like to return 409 CONFLICT. There is one trick here - unless you're using user-submitted IDs (strategy #2 above), you need to include the "real" ID in the error message or otherwise provide a mechanism to lookup the ID by idempotency key. When the client gets a 409 CONFLICT response, it says "oh, already done" and records the created ID.
-2. Return the same response that the client should have gotten the first time. This allows clients to be a little dumber - they don't have to explicitly code up a CONFLICT error handler - but it significantly complicates server implementation. You need to store all responses for a period of time and you need to validate that the client sent the exact same parameters with each request. Stripe chose this route. 
+Create operations, usually associated with `POST`, are different. Without special handling, they are _not_ idempotent.
 
-TL;DR: There are a few ways of enabling idempotent behavior, but you won't go wrong with:
+```
+# Every time you call this, we create a new order
+POST /orders
+{"product": "frisbee", "address": {...etc...}}
+```
+
+Because the network is not reliable, we suffer from the [Two General's Problem](https://en.wikipedia.org/wiki/Two_Generals%27_Problem). If an error occurs, there's no way for the client to know if the operation successfully completed on the server. If the client submits the order again, we may get duplicate orders ("at-least-once"). If the client does not re-submit the order, we may get lost orders ("at-most-once").
+
+To get exactly-once behavior for non-idempotent operations, we need additional coordination between the client and server. There are generally two good ways and one crappy way to support this.
+
+#### Good option: An "idempotency key" or "client reference ID"
+
+Let the client submit a unique value with the POST, and enforce uniqueness of this value on the server. [Stripe](https://stripe.com/docs/api/idempotent_requests) works this way, using a header. They store the idempotency key for 24 hours, giving you 24 hours of protection against duplication:
+
+```
+POST /v1/customers
+Idemptency-Key: blahblahblahblah
+{"name":"Bob Dobbs"}
+```
+
+Similarly, many order processing systems allow clients to submit a "customer reference ID" which is persisted with each order and included in customer reports. Enforcing uniqueness of this value protects against duplicate orders in perpetuity.
+
+Make sure the key/id is a string - see Rule #6.
+
+#### Good option: Let the client pick IDs
+
+If the client needs to pick a unique idempotency key for each submission, why not just make that the ID?
+
+```
+# Client picks the id
+POST /things
+{"id": "mything1"}
+
+# The id can now be used
+GET /things/mything1
+```
+
+This can result in simple, ergonomic APIs - though it adds implementation complexity in multitenant systems (where the ID must be uniqued to each tenant).
+
+#### Crappy option: Provide an endpoint to list recent transactions
+
+This is a workaround for client developers if the API doesn't offer any explicit help with idempotence:
+
+1. Before _every_ submission, fetch a list of recent transactions from the server.
+2. Look for an existing transaction that matches your intended submission (hopefully you have a client reference ID to match).
+
+For this to work, the client must serialize all create operations - otherwise there is a race condition. It's slow, and maintaining an N hour safety window means fetching N hours of transactions - potentially prohibitive on a busy system. But if you're building a client and the API doesn't provide another idempotence mechanism, this is what you have to do.
+
+### When a conflict occurs...
+
+Now that your API offers a (good) idempotence mechanism, there's one more major consideration: How do you inform the client that there's a conflict? There are two main schools of thought:
+
+#### Return an error
+
+When a client submits a duplicate idempotency key, I like to return 409 CONFLICT. There is one trick here - unless you're using user-submitted IDs (strategy #2 above), you need to include the "real" ID in the error message or otherwise provide a mechanism to lookup the ID by idempotency key. When the client gets a 409 CONFLICT response, it says "oh, already done" and records the created ID.
+
+```
+POST /things
+{"idempotency_key": "blahblahblah", ...etc...}
+
+# Response 409 CONFLICT
+{"message": "This is a duplicate", old_id": "THG1234"}
+```
+
+#### Return the earlier response
+
+Instead of returning an error to the client, give them back the exact response that the client should have gotten the first time. 
+
+This allows clients to be a little dumber since vthey don't have to explicitly code up a CONFLICT error handler. However, it significantly complicates server implementation: You need to store all responses for a period of time and you need to validate that the client sent the exact same parameters with each request. 
+
+Stripe chose this route. I personally never have; it's a _lot_ of sever work for just a little client convenience.
+
+## TL;DR
+
+There are a few ways of enabling idempotent behavior for non-idempotent operations. As long as you pick _something_, your clients will be happy. If you don't want to think about it too hard, go with this solution:
 
 * Have the client submit an idempotency key (aka "customer reference ID") with each POST/create operation
-* Store it in the database with a unique constraint on `{client_id, idempotency_key}`
+* Store it in the database with a unique constraint
 * Return 409 CONFLICT when you violate the unique constraint
 * Provide the original ID in the 409 response body
 
