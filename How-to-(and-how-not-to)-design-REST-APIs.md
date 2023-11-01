@@ -355,7 +355,7 @@ Now that your API offers a (good) idempotence mechanism, there's one more major 
 
 #### Return an error
 
-When a client submits a duplicate idempotency key, I like to return 409 CONFLICT. There is one trick here - unless you're using user-submitted IDs (strategy #2 above), you need to include the "real" ID in the error message or otherwise provide a mechanism to lookup the ID by idempotency key.
+When a client submits a duplicate idempotency key, I like to return 409 CONFLICT. There is one trick here - unless you're using user-submitted IDs ("Let the client pick IDs"), you need to include the existing ID in the error message or otherwise provide a mechanism to lookup the ID by idempotency key.
 
 ```
 POST /things
