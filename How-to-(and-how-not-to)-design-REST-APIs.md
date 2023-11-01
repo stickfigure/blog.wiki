@@ -242,6 +242,8 @@ Mostly this section is here so that I can mock Shopify. There are 6 subtly diffe
 
 This is _maddening_. It feels like someone at Shopify is toying with us: "_Simon says_ there's a `country` field. _Simon says_ there's a `country_name` field. There's a `country_code` field. Hahaha, null pointer exception for you!"
 
+Please _please_ do your best to keep fields consistent among objects with similar meanings. If you're working in a dynamic language like Ruby or Python, try extra hard!
+
 ## Rule #10: DO use a structured error format
 
 If you're building the backend for a simple website you can probably ignore this section. But if you're building a large system with multiple layers of REST services, you can save yourself a lot of headache by establishing a standard error format up front.
