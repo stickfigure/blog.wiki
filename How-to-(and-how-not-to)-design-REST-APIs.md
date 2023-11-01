@@ -6,7 +6,7 @@ Much of this may be "duh", but there might be a few rules you haven't considered
 
 ## Rule #1: DO use plural nouns for collections
 
-It's an arbitrary convention, but it's well-established and I've found violations tend to be a leading indicator of "this API will have rough edges". 
+It's an arbitrary convention, but it's well-established and I have found violations tend to be a leading indicator of "this API will have rough edges". 
 
 ```
 # GOOD
@@ -31,7 +31,7 @@ GET /v3/application/shops/{shop_id}/listings/{listing_id}/properties
 PUT /v3/application/shops/{shop_id}/listings/{listing_id}/properties/{property_id}
 ```
 
-The `{listing_id}` is globally unique; there's no reason for `{shop_id}` to be part of the URL. Besides irritating your developers with extra clutter, it inevitably causes problems when your "invariant" changes down the road - say, a listing moves to a different store or can be listed in multiple stores.
+The `{listing_id}` is globally unique; there's no reason for `{shop_id}` to be part of the URL. Besides irritating your developers with extra clutter, it inevitably causes problems when your invariant changes down the road - say, a listing moves to a different store or can be listed in multiple stores.
 
 I've seen this mistake repeated over and over; I can only assume it's a manifestation of someone's OCD:
 
@@ -76,7 +76,7 @@ GET /things returns:
 
 The problem is that it's very hard to make backwards compatible changes when you return arrays. Objects let you make additive changes.
 
-The obvious common evolution here will be to add pagination. You can always add `totalCount` or `hasMore` fields and old clients will continue to work. If your endpoint returns a top-level array, you will need a whole new endpoint.
+The obvious common evolution in this specific example will be to add pagination. You can always add `totalCount` or `hasMore` fields and old clients will continue to work. If your endpoint returns a top-level array, you will need a whole new endpoint.
 
 ## Rule #5: DON'T return map structures
 
@@ -108,7 +108,7 @@ Map structures in JSON are bad:
  * Unnecessary dynamic keys create headaches for people working in typed languages
  * Whatever you think a "natural" key is can change, or clients may want a different grouping
 
-Converting an array of objects to a map is a one-liner in most languages. If your client wants efficient random-access to the collection of objects, they can create that structure. You don't need to put that on the wire.
+Converting an array of objects to a map is a one-liner in most languages. If your client wants efficient random-access to the collection of objects, they can create that structure. You don't need to put it on the wire.
 
 The worst thing about returning map structures is that your conceptual keys may change over time, and the only way to migrate is to break backwards compatibility. OpenAPI is a cautionary tale - [v3 to v4](https://github.com/OAI/moonwalk) is full of unnecessary breaking changes because they rely heavily on map structures instead of array structures.
 
@@ -307,7 +307,7 @@ POST /orders
 {"product": "frisbee", "address": {...etc...}}
 ```
 
-Because the network is not reliable, we suffer from the [Two General's Problem](https://en.wikipedia.org/wiki/Two_Generals%27_Problem). If an error occurs, there's no way for the client to know if the operation successfully completed on the server. If the client submits the order again, we may get duplicate orders ("at-least-once"). If the client does not re-submit the order, we may get lost orders ("at-most-once").
+Because the network is not reliable, we suffer from the [Two General's Problem](https://en.wikipedia.org/wiki/Two_Generals%27_Problem). If an error occurs, there's no way for the client to know whether or not the operation successfully completed on the server. If the client submits the order again, we may create duplicate orders ("at-least-once"). If the client does not re-submit the order, we may lose orders ("at-most-once").
 
 To get exactly-once behavior for non-idempotent operations, we need additional coordination between the client and server. There are generally two good ways and one crappy way to support this.
 
@@ -385,5 +385,7 @@ There are a few ways of enabling idempotent behavior for non-idempotent operatio
 * Provide the original ID in the 409 response body
 
 # Conclusion
+
+I hope this document will help your team make better REST APIs, and in turn make client developers all over the world happier.
 
 What rules am I missing? Let me know on Hacker News (link TBD)
