@@ -231,7 +231,7 @@ But almost any strategy is better than returning 404 for entity not found.
 
 ## Rule #9: BE consistent
 
-Mostly this section is here so that I can poke fun at Shopify. There are 6 subtly different schemas for an Address in their REST API:
+Mostly this section is here so that I can mock Shopify. There are 6 subtly different schemas for an Address in their REST API:
 
 * [DraftOrder](https://shopify.dev/docs/api/admin-rest/2023-07/resources/draftorder) has most of the address fields you would expect, including `name`, `first_name`, `last_name`, `province`, `province_code`, `country`, `country_code`
 * [Customer Address](https://shopify.dev/docs/api/admin-rest/2023-07/resources/customer-address) adds `country_name`
