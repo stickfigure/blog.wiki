@@ -126,7 +126,7 @@ The worst thing about returning map structures is that your conceptual keys may 
 # map layer (eg "createSpeaker").
 {
     "paths": {
-        "speakers": {
+        "/speakers": {
             "requests": {
                 "createSpeaker": {
                     "method": "post",
@@ -141,12 +141,12 @@ The worst thing about returning map structures is that your conceptual keys may 
 If this was a flatter list structure, adding a name to an object is a nonbreaking change:
 
 ```
-# Hypothetical flat array structure
+# Hypothetical flat array structure, using fields instead of map keys
 {
     "requests": [
         {
-            name: "createSpeaker"
-            path: "speakers",
+            name: "createSpeaker",    // adding this field is nonbreaking
+            path: "/speakers",
             method: "post",
             ...etc...
         }
