@@ -10,7 +10,7 @@ It's an arbitrary convention, but it's well-established and I have found violati
 
 ```
 # GOOD
-GET /products   # get all the products
+GET /products              # get all the products
 GET /products/{product_id} # get one product
 
 # BAD
