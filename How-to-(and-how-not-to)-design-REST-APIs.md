@@ -353,7 +353,7 @@ Now that your API offers a (good) idempotence mechanism, there's one more major 
 
 #### Return an error
 
-When a client submits a duplicate idempotency key, I like to return 409 CONFLICT. There is one trick here - unless you're using user-submitted IDs (strategy #2 above), you need to include the "real" ID in the error message or otherwise provide a mechanism to lookup the ID by idempotency key. When the client gets a 409 CONFLICT response, it says "oh, already done" and records the created ID.
+When a client submits a duplicate idempotency key, I like to return 409 CONFLICT. There is one trick here - unless you're using user-submitted IDs (strategy #2 above), you need to include the "real" ID in the error message or otherwise provide a mechanism to lookup the ID by idempotency key.
 
 ```
 POST /things
@@ -363,11 +363,13 @@ POST /things
 {"message": "This is a duplicate", old_id": "THG1234"}
 ```
 
+When the client gets a 409 CONFLICT response, it says "oh, already done" and records the created ID. Just like it would have if the first POST returned without error.
+
 #### Return the earlier response
 
 Instead of returning an error to the client, give them back the exact response that the client should have gotten the first time. 
 
-This allows clients to be a little dumber since vthey don't have to explicitly code up a CONFLICT error handler. However, it significantly complicates server implementation: You need to store all responses for a period of time and you need to validate that the client sent the exact same parameters with each request. 
+This allows clients to be a little dumber since they don't have to explicitly code up a CONFLICT error handler. However, it significantly complicates server implementation: You need to store all responses for a period of time and you need to validate that the client sent the exact same parameters with each request. 
 
 Stripe chose this route. I personally never have; it's a _lot_ of sever work for just a little client convenience.
 
