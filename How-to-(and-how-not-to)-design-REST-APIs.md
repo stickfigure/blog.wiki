@@ -1,8 +1,17 @@
 # Oct 30, 2023
 
+* Update 2023-11-21: Added Rule #0 (pedantism)
+* Update 2023-11-21: Added Rule #12 (timestamps)
+
 In my career, I have consumed hundreds of REST APIs and produced dozens. Since I often see the same mistakes repeated in API design, I thought it might be nice to write down a set of best practices. And poke fun at a couple widely-used APIs.
 
 Much of this may be "duh", but there might be a few rules you haven't considered yet.
+
+In no particular order...
+
+## Rule #0: DON'T get pedantic
+
+Most developers today understand "REST" as some sort of HTTP-based API with noun-based URLs. The term when coined meant something slightly different, but language changes. Don't worry about what is or isn't REST; focus on building pragmatic, useful APIs.
 
 ## Rule #1: DO use plural nouns for collections
 
@@ -16,6 +25,8 @@ GET /products/{product_id} # get one product
 # BAD
 GET /product/{product_id}
 ```
+
+There's no technical reason why one is better than the other. That's exactly why you should stick to the common convention your client developers already expect.
 
 ## Rule #2: DON'T add unnecessary path segments
 
@@ -375,7 +386,7 @@ This allows clients to be a little dumber since they don't have to explicitly co
 
 Stripe chose this route. I personally never have; it's a _lot_ of sever work for just a little client convenience.
 
-## TL;DR
+### TL;DR
 
 There are a few ways of enabling idempotent behavior for non-idempotent operations. As long as you pick _something_, your clients will be happy. If you don't want to think about it too hard, go with this solution:
 
@@ -383,6 +394,28 @@ There are a few ways of enabling idempotent behavior for non-idempotent operatio
 * Store it in the database with a unique constraint
 * Return 409 CONFLICT when you violate the unique constraint
 * Provide the original ID in the 409 response body
+
+## Rule #12: DO use ISO8601 strings for timestamps
+
+Use strings for timestamps, not numbers like milliseconds-since-epoch. Human readability matters! Someone glancing at "2023-12-21T11:17:12.34Z" might notice that it's a month in the future; someone glancing at 1703157432340 will not.
+
+There is a [standard format](https://en.wikipedia.org/wiki/ISO_8601) for timestamps. It looks like the string above (including the 'T'). All of your clients will have easy access to library routines that parse and generate this format.
+
+All timestamps should be in UTC ("Z").
+
+**Bad** arguments for numeric timestamps include:
+
+* "There are multiple date/time formats" - Use ISO8601.
+* "Adding/subtracting to UTC is hard" - It's easier than counting seconds since 1970.
+* "Parsing numbers is faster" - If you care that much about performance, use a binary format rather than JSON.
+
+### Rule #12a: Use ISO8601 for _all_ date/time-related values 
+
+ISO8601 standardizes formats for many other date- and time-related concepts, including local (zoneless) dates and times, durations, and intervals. Use them.
+
+### Rule #12b: DON'T trust your language/platform defaults
+
+Many development platforms do not generate ISO8601 formats by default. Even worse, the default format often varies depending on the locale and/or timezone of the machine! Whenever you format a date/time value in your API, verify the output. There's always a way to generate ISO8601 (hint: Javascript has `Date.toISOString()`).
 
 # Conclusion
 
