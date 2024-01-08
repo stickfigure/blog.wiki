@@ -277,4 +277,4 @@ Exceptions thrown out of your code (say, a servlet that throws an exception) and
 
 # Conclusion
 
-I hope I saved you some time. If you have any suggestions or comments, please put them on Hacker News (link TBD).
+I hope I saved you some time. If you have any suggestions or comments, please put them on [Hacker News](https://news.ycombinator.com/item?id=38917706).
