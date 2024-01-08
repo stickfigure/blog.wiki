@@ -12,10 +12,10 @@ Long before there was Google Cloud Platform, there was Google App Engine. I beca
 
 Best of all, no special configuration was necessary. Just the standard `logging.properties`.
 
-<figure>
-    <img src="assets/Java-Logging-on-Google-Cloud-Platform/gae-logging-example.png" alt="The Old Logs UI"/>
-    <figcaption>The only screenshot I could find of the pre-stackdriver logs UI, taken from <a href="https://mkyong.com/google-app-engine/configure-logging-in-google-app-engine/">here</a></figcaption>
-</figure>
+<p align="center">
+    <img src="assets/Java-Logging-on-Google-Cloud-Platform/gae-logging-example.png" alt="The Old Logs UI"/><br/>
+    <small>The only screenshot I could find of the pre-stackdriver logs UI, taken from <a href="https://mkyong.com/google-app-engine/configure-logging-in-google-app-engine/">here</a></small>
+</p>
 
 In 2012, Google made the Java7 runtime available. Everything continued to work as expected.
 
@@ -161,10 +161,9 @@ jsonPayload: {
 }
 ```
 
-<figure>
+<p align="center">
     <img src="assets/Java-Logging-on-Google-Cloud-Platform/json-payload.png" alt="Log entry with jsonPayload"/>
-</figure>
-
+</p>
 
 Congratulations, you're halfway done. Unfortunately, you will quickly notice that your logs are a jumbled mess. There's no grouping of logs by request. For that you need...
 
@@ -258,9 +257,9 @@ Even though log entries are now grouped by request, the Logs Explorer doesn't sh
 
 If you're on Google App Engine and you want to bring back the experience of the old request-centric GAE log explorer, there is an answer: Filter to the `request_log`:
 
-<figure>
+<p align="center">
     <img src="assets/Java-Logging-on-Google-Cloud-Platform/request_log.png" alt="Choosing the request_log"/>
-</figure>
+</p>
 
 This gives you a list of requests - and you can expand each request to see the log entries from that request. This is especially convenient while tracing the chronological activity of clients.
 
