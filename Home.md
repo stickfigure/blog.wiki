@@ -6,6 +6,7 @@ Watch the repository to get updates.
 
 | Date | Title |
 |------|-------|
+2024-01-08 | [[Java Logging on Google Cloud Platform]]
 2023-10-30 | [[How to (and how not to) design REST APIs]]
 2023-09-08 | [[Intercom is a terrible Mailchimp. So is Mailchimp.]]
 2021-05-19 | [[Proof-Of-Stake Wears No Clothes]]
