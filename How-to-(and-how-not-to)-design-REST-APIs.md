@@ -384,7 +384,7 @@ Instead of returning an error to the client, give them back the exact response t
 
 This allows clients to be a little dumber since they don't have to explicitly code up a CONFLICT error handler. However, it significantly complicates server implementation: You need to store all responses for a period of time and you need to validate that the client sent the exact same parameters with each request. 
 
-Stripe chose this route. I personally never have; it's a _lot_ of sever work for just a little client convenience.
+Stripe chose this route. I personally never have; it's a _lot_ of server work for just a little client convenience.
 
 ### TL;DR
 
